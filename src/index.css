@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-charcoal-900 font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-burnt-500 text-white;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-burnt-600;
+  }
+
+  .section-label::before {
+    content: "";
+    @apply inline-block h-px w-8 bg-burnt-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-burnt-500 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-burnt-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burnt-600 hover:shadow-xl hover:shadow-burnt-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-burnt-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-charcoal-900 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-charcoal-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-charcoal-900 hover:text-cream-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50 active:translate-y-0;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-lg shadow-[#25D366]/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1fb959] hover:shadow-xl hover:shadow-[#25D366]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 active:translate-y-0;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keep hero decorative blobs from covering interactive elements */
+.hero-blob {
+  pointer-events: none;
+}
